@@ -9,9 +9,9 @@ Before you begin, make sure you have:
 ## Setup
 1. Clone the repository
 
-    `git clone https://github.com/your-username/your-repo-name.git`
+    `git clone https://github.com/gabrielaristevska/StudentEvaluationApp.git`
 
-    `cd your-repo-name`
+    `cd StudentEvaluationApp`
 
 
 2. Create and activate a virtual environment
