@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4 mb-4">
+  <h3 class="text-dark mb-3">
+    <i class="bi bi-search me-2"></i>Review Attempt: {{ attempt.quiz.title }}
+  </h3>
+  <p><strong>Student:</strong> {{ attempt.student.user.username }}</p>
+  <p><strong>Score:</strong> {{ attempt.score }}%</p>
+
+  {% for item in review_data %}
+    <div class="card mb-3 border 
+        {% if item.is_correct %}
+            border-success
+        {% else %}
+            border-danger
+        {% endif %}
+    ">
+      <div class="card-header fw-bold">
+        {{ item.question.group }} — {{ item.question.points }} point{{ item.question.points|pluralize }}
+      </div>
+      <div class="card-body">
+        <p><strong>Question:</strong> {{ item.question.text }}</p>
+        <p><strong>Your Answer:</strong> {{ item.student_answer }}</p>
+        <p>
+          <strong>Status:</strong>
+          {% if item.is_correct %}
+            <span class="text-success">Correct ✅</span>
+          {% else %}
+            <span class="text-danger">Incorrect ❌</span>
+          {% endif %}
+        </p>
+        <p><strong>Points Earned:</strong> {{ item.earned_points }}</p>
+      </div>
+    </div>
+  {% endfor %}
+
+  <a href="{% url 'quiz_detail' attempt.quiz.id %}" class="btn btn-outline-secondary mt-3">
+    <i class="bi bi-arrow-left me-1"></i> Back to Quiz
+  </a>
+</div>
+{% endblock %}

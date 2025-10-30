@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>{{ quiz.title }}</h3>
+<p><strong>Course:</strong> {{ quiz.course.name }}</p>
+<p><strong>Questions:</strong> {{ questions|length }}</p>
+<p><strong>Total Points:</strong> {{ total_points }}</p>
+
+{% if is_professor %}
+  <a href="{% url 'preview_quiz' quiz.id %}" class="btn btn-secondary mb-3">Preview Quiz</a>
+
+  <h5 class="mt-4">Student Attempts</h5>
+  {% if student_attempts %}
+    <table class="table table-bordered table-striped mt-2">
+      <thead class="table-light">
+        <tr>
+          <th>Student</th>
+          <th>Score</th>
+          <th>Review</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in student_attempts %}
+        <tr>
+          <td>{{ a.student.user.username }}</td>
+          <td>{{ a.score }}%</td>
+          <td>
+            <a href="{% url 'review_attempt' a.id %}" class="btn btn-sm btn-outline-primary">
+              Review
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="text-muted">No student attempts yet.</p>
+  {% endif %}
+    {% if score_image %}
+  <div class="text-center mb-4">
+  <img src="data:image/png;base64,{{ score_image }}" class="img-fluid border rounded shadow-sm" alt="Score Distribution">
+  </div>
+    {% endif %}
+{% else %}
+  {% if attempt %}
+    {% if attempt.score >= 50 %}
+      <p class="text-success"><strong>Your Score:</strong> {{ attempt.score }}% — Passed</p>
+    {% else %}
+      <p class="text-danger"><strong>Your Score:</strong> {{ attempt.score }}% — Failed</p>
+    {% endif %}
+    <p><strong>Feedback:</strong> {{ attempt.feedback }}</p>
+
+    <a href="{% url 'review_attempt' attempt.id %}" class="btn btn-outline-primary mt-2">
+      Review Quiz
+    </a>
+  {% else %}
+    <a href="{% url 'start_quiz' quiz.id %}" class="btn btn-primary">Start Attempt</a>
+  {% endif %}
+{% endif %}
+{% endblock %}

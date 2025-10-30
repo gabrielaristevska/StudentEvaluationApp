@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3 class="mb-4">Your Courses</h3>
+<div class="row">
+    {% for course in courses %}
+    <div class="col-md-4 mt-3">
+        <div class="card mb-4 border-0 shadow-sm bg-white h-100 d-flex flex-column justify-content-between">
+            <div class="card-body">
+                <h5 class="card-title fw-semibold text-dark">
+                    {{ course.name }}
+                </h5>
+                <p class="card-text mb-3">
+                    <i class="bi bi-hash me-1 text-success"></i>Code: {{ course.code }}
+                </p>
+                <a href="{% url 'course_detail' course.id %}" class="btn btn-success w-100 mt-auto">
+                    <i class="bi bi-arrow-right ms-1"></i> Go to course 
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning text-center" role="alert">
+            <i class="bi bi-exclamation-circle me-1"></i> No courses assigned.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

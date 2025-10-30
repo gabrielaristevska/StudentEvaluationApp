@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h3 class="text-dark">{{ course.name }}</h3>
+    <p><strong>Code:</strong> {{ course.code }}</p>
+
+    {% if is_professor %}
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <a href="{% url 'upload_questions' course.id %}" class="btn btn-outline-primary">
+            <i class="bi bi-file-earmark-arrow-up me-1"></i> Upload Questions (Excel)
+        </a>
+        <a href="{% url 'create_quiz' course.id %}" class="btn btn-success">
+            <i class="bi bi-plus-circle me-1"></i> Add Quiz
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<hr>
+
+<h4 class="mb-3 text-dark">Available Quizzes</h4>
+<ul class="list-group">
+    {% for quiz in quizzes %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span>
+            <i class="bi bi-journal-text me-2 text-success"></i>{{ quiz.title }}
+        </span>
+        <a href="{% url 'quiz_detail' quiz.id %}" class="btn btn-sm btn-outline-success">
+            View <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </li>
+    {% empty %}
+    <li class="list-group-item text-muted text-center">
+        <i class="bi bi-info-circle me-1"></i> No quizzes available yet.
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
+

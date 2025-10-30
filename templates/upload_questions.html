@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="text-dark mb-3">
+        Upload Questions for {{ course.name }}
+    </h3>
+
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle me-1"></i>
+        Please upload an Excel file with the required format: ID, Group, Text, Type, Choices, Correct Answer, Points.
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="bg-light p-4 rounded shadow-sm">
+        {% csrf_token %}
+        <div class="mb-3">
+            {{ form.file.label_tag }}
+            {{ form.file }}
+        </div>
+        <button type="submit" class="btn btn-success">
+            <i class="bi bi-arrow-up-circle me-1"></i> Upload
+        </button>
+    </form>
+</div>
+{% endblock %}
+
